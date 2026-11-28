@@ -10,6 +10,8 @@ workers 给工作组、主机能力与可支持模式。activities 给玩法模�
 runtime 中 open、limit、stopped、snapshot 分别来自句柄、权限、作业和进度接收端。时间是演练分钟，回执主体通过主机及实例轮次关联。
 workgroups 描述只能整组停机的宿主会牵连哪些展项。limit 只证实该实例禁止新打开指定对象，已打开句柄以停止、撤销或明确关闭为准。
 
+group-observation 给时间、类别、宿主、被观察的组轮次及展项状态。progress-check 的末两项是保存内容标识和备用机观察到的读取状态。resume 只是一条续接申请。
+
 ## 本地读取
 
 使用 Node.js 22.23.4，依赖 Node.js 自带模块。

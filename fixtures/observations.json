@@ -132,6 +132,39 @@
       "wall",
       1,
       "confirmed"
+    ],
+    [
+      18,
+      "group-observation",
+      "hall-a",
+      1,
+      [
+        [
+          "wall",
+          "stopped"
+        ],
+        [
+          "coach",
+          "unknown"
+        ]
+      ]
+    ],
+    [
+      19,
+      "progress-check",
+      "hall-b",
+      "wall",
+      2,
+      "cam-state",
+      "unread"
+    ],
+    [
+      21,
+      "resume",
+      "hall-b",
+      "wall",
+      2,
+      "light-state"
     ]
   ],
   "workgroups": {
