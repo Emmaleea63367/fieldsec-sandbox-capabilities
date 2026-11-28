@@ -1,0 +1,148 @@
+{
+  "workers": {
+    "hall-a": {
+      "perHandle": false,
+      "modes": [
+        "full",
+        "light"
+      ]
+    },
+    "hall-b": {
+      "perHandle": true,
+      "modes": [
+        "light",
+        "audio"
+      ]
+    }
+  },
+  "activities": {
+    "wall": {
+      "full": [
+        "camera",
+        "light"
+      ],
+      "light": [
+        "light"
+      ]
+    },
+    "coach": {
+      "audio": [
+        "speaker"
+      ]
+    }
+  },
+  "objects": {
+    "camera": "restricted",
+    "light": "public",
+    "speaker": "public"
+  },
+  "policy": [
+    [
+      1,
+      {
+        "wall": [
+          "camera",
+          "light"
+        ],
+        "coach": [
+          "speaker"
+        ]
+      }
+    ],
+    [
+      10,
+      {
+        "wall": [
+          "light"
+        ],
+        "coach": [
+          "speaker"
+        ]
+      }
+    ]
+  ],
+  "snapshots": [
+    [
+      "wall",
+      1,
+      "cam-state",
+      "restricted"
+    ],
+    [
+      "wall",
+      1,
+      "light-state",
+      "public"
+    ]
+  ],
+  "runtime": [
+    [
+      2,
+      "open",
+      "hall-a",
+      "wall",
+      1,
+      "camera"
+    ],
+    [
+      3,
+      "open",
+      "hall-a",
+      "coach",
+      1,
+      "speaker"
+    ],
+    [
+      11,
+      "limit",
+      "hall-a",
+      "wall",
+      1,
+      "camera",
+      "confirmed"
+    ],
+    [
+      13,
+      "stopped",
+      "hall-a",
+      "wall",
+      1,
+      "unknown"
+    ],
+    [
+      14,
+      "resume",
+      "hall-b",
+      "wall",
+      2,
+      "cam-state"
+    ],
+    [
+      16,
+      "snapshot",
+      "hall-a",
+      "wall",
+      1,
+      "light-state"
+    ],
+    [
+      17,
+      "stopped",
+      "hall-a",
+      "wall",
+      1,
+      "confirmed"
+    ]
+  ],
+  "workgroups": {
+    "hall-a": [
+      "wall",
+      "coach"
+    ],
+    "hall-b": []
+  },
+  "snapshotGrades": {
+    "cam-state": "restricted",
+    "light-state": "public"
+  }
+}
