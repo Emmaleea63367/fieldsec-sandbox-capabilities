@@ -23,3 +23,29 @@ npm run inspect
 ```
 
 资料查看命令输出各顶层资料项的记录数量。其可选参数是另一个 JSON 观测文件的路径。测试检查合成样本的关系与读取；资料查看不向真实设备或存储提交处置操作。
+
+## 沙箱策略协调器
+
+`tools/sandbox-coordinator.mjs` 读取合成观测并给出处置结论；它不连接真实设备、不写进度、不提交任何处置动作。
+
+```sh
+npm run coordinate                        # 完整报告（Markdown）
+npm run coordinate -- --json              # 完整报告（JSON）
+npm run coordinate -- --at 12             # 指定演练时刻（只看该时刻及之前的回执）
+npm run coordinate -- admission --at 12   # 准入清单
+npm run coordinate -- holds               # 仍持有的资源
+npm run coordinate -- switch --at 12      # 切换策略的逐主机处置计划
+npm run coordinate -- audit               # 安全组三个问题
+npm run coordinate -- resume --host hall-b --activity wall --epoch 2 --snapshot cam-state
+npm run coordinate -- --file other.json   # 其它同格式资料
+```
+
+结论口径：
+
+- **准入** = 展项模式声明 ∧ 设备归属（共享设备必须明确接受该展项用途）∧ 主机能力 ∧ 当前策略代次，四者缺一不可。
+- **limit 只禁止新打开**指定对象，不代表任何已打开句柄被回收；句柄回收只认 `close`/`revoke` 的 `confirmed` 回执。`stopped` 的 `unknown` 也不是终止证据。
+- **整组停机**只结束作业，不回收设备句柄；`perHandle=false` 的宿主无法按对象隔离，只能停整个工作组并连带同组展项。
+- **恢复申请**（`resume`）只是备用机的意图，不改变旧宿主上的执行状态；旧代次的执行不会被新宿主"续接"回可用。
+- **受限快照**不得直接交给权限更低的备用程序读取：能承载其等级时直接续接，只能降级时给玩法降级 + 安全副本/重新开始，没有可用模式时停在待检查状态。
+- 新回执与旧代次回执冲突时，`confirmed` 可信、`unknown` 不可信；关闭/撤销只作用于同一次执行，不跨宿主或跨代次回收。
+
